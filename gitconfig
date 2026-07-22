@@ -11,7 +11,7 @@
 
 [core]
   pager = less -FRSX
-	editor = '/Applications/Sublime Text.app/Contents/SharedSupport/bin/subl' -n -w
+	editor = cursor --wait
 
 [alias]
   co = checkout
@@ -52,3 +52,25 @@
 [user]
 	email = kevinkurczseitz@icloud.com
 	name = Kevin Kurcz
+[init]
+	defaultBranch = main
+[credential "https://github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[diff]
+	tool = cursor
+[difftool "cursor"]
+	cmd = cursor --wait --diff \"$LOCAL\" \"$REMOTE\"
+[merge]
+	tool = cursor
+[mergetool "cursor"]
+	cmd = cursor --wait \"$MERGED\"
+[difftool]
+	prompt = false
+[mergetool]
+	prompt = false
+[includeIf "gitdir:~/code/kkurcz/edura/"]
+	path = ~/.gitconfig-helloedura
